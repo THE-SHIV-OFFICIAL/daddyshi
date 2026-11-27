@@ -1,0 +1,146 @@
+{
+  "name": "Deendayal_dhakad",
+  "description": "When you going to send file on telegram channel this bot will save that in database, So you can search that easily in inline mode",
+  "stack": "container",
+  "keywords": [
+    "telegram",
+    "auto-filter",
+    "filter",
+    "best",
+    "indian",
+    "pyrogram",
+    "media",
+    "search",
+    "channel",
+    "index",
+    "inline"
+  ],
+  "website": "https://github.com/Deendayal423/Deendayal_dhakad",
+  "repository": "https://github.com/Deendayal423/Deendayal_dhakad",
+  "env": {
+    "BOT_TOKEN": {
+      "description": "Your bot token.",
+      "required": true
+    },
+    "API_ID": {
+      "description": "Get this value from https://my.telegram.org",
+      "required": true
+    },
+    "API_HASH": {
+      "description": "Get this value from https://my.telegram.org",
+      "required": true
+    },
+    "CHANNELS": {
+      "description": "Username or ID of channel or group. Separate multiple IDs by space.",
+      "required": false
+    },
+    "ADMINS": {
+      "description": "Username or ID of Admin. Separate multiple Admins by space.",
+      "required": true
+    },
+    "PICS": {
+      "description": "Add some telegraph link of pictures .",
+      "required": false
+    },
+    "LOG_CHANNEL": {
+      "description": "Bot Logs,Give a channel id with -100xxxxxxx",
+      "required": true
+    },
+    "AUTH_USERS": {
+      "description": "Username or ID of users to give access of inline search. Separate multiple users by space.\nLeave it empty if you don't want to restrict bot usage.",
+      "required": false
+    },
+    "AUTH_CHANNEL": {
+      "description": "ID of channel.Make sure bot is admin in this channel. Without subscribing this channel users cannot use bot.",
+      "required": false
+    },
+    "DATABASE_URI": {
+      "description": "mongoDB URI. Get this value from https://www.mongodb.com.",
+      "required": true
+    },
+    "DATABASE_URI2": {
+      "description": "mongoDB URI. Get this value from https://www.mongodb.com.",
+      "required": true
+    },
+    "DATABASE_NAME": {
+      "description": "Name of the database in mongoDB.",
+      "required": false
+    },
+    "COLLECTION_NAME": {
+      "description": "Name of the collections. Defaults to Telegram_files. If you are using the same database, then use different collection name for each bot",
+      "value": "Telegram_files",
+      "required": false
+    },
+    "TMDB_API_KEY": {
+      "description": "TMDB API key for movie poster + rating",
+      "required": false
+    },
+    "DELETE_TIME": {
+      "description": "Auto delete time for search results in seconds (default 600 = 10 min)",
+      "value": "600",
+      "required": false
+    },
+    "POSTER_SPOILER": {
+      "description": "Send poster with spoiler blur (True/False)",
+      "value": "True",
+      "required": false
+    },
+    "BRANDING_ENABLED": {
+      "description": "Add BetaBot branding to Telegram media thumbnails (True/False)",
+      "value": "True",
+      "required": false
+    },
+    "BRANDING_TOP_TEXT": {
+      "description": "Medium-size text shown at the top of every thumbnail",
+      "value": "BOT- @Movie_box_xbot",
+      "required": false
+    },
+    "BRANDING_WATERMARK": {
+      "description": "Text replacing detected channel watermarks",
+      "value": "@BETABOT_HUB",
+      "required": false
+    },
+    "WATERMARK_ALIASES": {
+      "description": "Comma-separated old channel names that should be covered",
+      "value": "@korean_drama_box,korean_drama_box",
+      "required": false
+    },
+    "PAYMENT_API_KEY": {
+      "description": "Payment gateway (betapaymentgateway) dashboard se API key",
+      "required": true,
+      "value": ""
+    },
+    "PAYMENT_CUSTOMER_EMAIL": {
+      "description": "Gateway receipts ke liye aapki email (optional)",
+      "required": false,
+      "value": ""
+    },
+    "SALES_LOG_CHANNEL": {
+      "description": "Channel id jahan har API sale ki detail aayegi (bot admin ho)",
+      "required": false,
+      "value": ""
+    },
+    "BETA_PLAN_PRICE": {
+      "description": "Beta plan price in INR (default 50)",
+      "required": false,
+      "value": "50"
+    },
+    "BUSINESS_PLAN_PRICE": {
+      "description": "Business plan price in INR (default 110)",
+      "required": false,
+      "value": "110"
+    }
+  },
+  "addons": [],
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "formation": {
+    "worker": {
+      "quantity": 1,
+      "size": "eco"
+    }
+  }
+}

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie API — keys, docs &amp; live player</title>
+<meta name="description" content="Movie database API: name, year and id for every movie, plus play links. Buy a key on Telegram, use it on your website, bot or app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0a09; --card:#161210; --line:#2b231d; --paper:#f4ebd6; --paper-ink:#1d1710;
+  --red:#e8452c; --amber:#f5b301; --mute:#9a8e7c; --ok:#6fcf8e;
+  --display:'Bebas Neue','Impact','Arial Narrow',sans-serif;
+  --body:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);line-height:1.55;
+  background-image:radial-gradient(1200px 500px at 80% -10%,rgba(232,69,44,.16),transparent 60%),
+                   radial-gradient(900px 400px at -10% 10%,rgba(245,179,1,.08),transparent 60%);}
+a{color:var(--amber)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* film strip */
+.strip{height:22px;background:
+  repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 28px) 0 4px/28px 5px repeat-x,
+  repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 28px) 0 13px/28px 5px repeat-x,#1b1511;
+  border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:14px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-size:30px;letter-spacing:.06em}
+.logo b{color:var(--red);font-weight:400}
+nav .links{display:flex;gap:20px;font-size:15px}
+nav .links a{color:var(--mute);text-decoration:none}
+nav .links a:hover{color:var(--paper)}
+.hero{padding:56px 0 40px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(54px,9vw,112px);line-height:.92;margin:14px 0 18px;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--red)}
+.lead{max-width:620px;color:#d6cbb6;font-size:18px}
+.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:600 15px var(--body);padding:13px 22px;border-radius:999px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--mute)}
+.btn.sm{padding:8px 14px;font-size:13px}
+section{padding:54px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:400;font-size:46px;letter-spacing:.03em;margin-bottom:6px}
+.sub{color:var(--mute);margin-bottom:28px;max-width:640px}
+/* tickets */
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.ticket{position:relative;background:var(--paper);color:var(--paper-ink);border-radius:14px;padding:26px 26px 24px;
+  -webkit-mask:radial-gradient(circle 12px at 0 62%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 62%,transparent 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 12px at 0 62%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 62%,transparent 98%,#000) right/51% 100% no-repeat}
+.ticket.pop{background:var(--amber)}
+.ticket .tag{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.65}
+.ticket h3{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.04em;margin:4px 0 0}
+.price{font-family:var(--display);font-size:78px;line-height:1;margin:6px 0 2px}
+.price small{font-size:26px;vertical-align:top;margin-right:3px}
+.per{font-size:14px;opacity:.7;border-bottom:2px dashed rgba(0,0,0,.25);padding-bottom:16px;margin-bottom:16px}
+.ticket ul{list-style:none;padding:0;display:grid;gap:7px;font-size:15px;margin-bottom:22px}
+.ticket li::before{content:'✓ ';font-weight:800;color:var(--red)}
+.ticket .btn{width:100%;justify-content:center;background:var(--paper-ink);color:var(--paper)}
+.ticket.pop .btn{background:var(--red)}
+/* player */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=password],select{background:#0f0c0a;border:1px solid var(--line);color:var(--paper);border-radius:10px;padding:12px 14px;font:15px var(--body);flex:1;min-width:180px}
+input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px}
+.mono{font-family:var(--mono)}
+.chip{font-family:var(--mono);font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.chip.ok{color:var(--ok);border-color:#244a33}
+.chip.bad{color:#ff8a76;border-color:#5a2a22}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:18px}
+.movie{background:#100d0b;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.movie h4{font-size:17px;font-weight:600;line-height:1.25}
+.movie .meta{display:flex;gap:6px;flex-wrap:wrap}
+.movie .meta span{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:6px;background:#211a15;color:#d3c7b0}
+.movie .id{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:auto}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--mute);font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+#msg{margin-top:14px;font-size:14px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal.open{display:flex}
+.stage{width:min(980px,100%);background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stage video{width:100%;max-height:68vh;background:#000;display:block}
+.stage .bar{padding:14px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--card)}
+.stage .title{font-weight:600}
+.err{color:#ff9d8a;font-size:13px;padding:0 16px 14px;background:var(--card)}
+/* docs */
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:6px 12px;font:13px var(--mono);cursor:pointer}
+.tab.on{color:var(--ink);background:var(--amber);border-color:var(--amber)}
+pre{background:#0f0c0a;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font:13px/1.6 var(--mono);color:#e6dcc6}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 4px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+td code,.inl{font-family:var(--mono);font-size:12.5px;background:#1d1713;padding:2px 6px;border-radius:5px}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:820px){.two{grid-template-columns:1fr}nav .links{display:none}}
+.warn{border-left:3px solid var(--red);background:#1c1210;padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;color:#e8c9c0;margin-top:16px}
+footer{padding:34px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="strip"></div>
+<div class="wrap">
+  <nav>
+    <div class="logo">MOVIE<b>/</b>API</div>
+    <div class="links"><a href="#plans">Plans</a><a href="#player">Live player</a><a href="#docs">Docs</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Name · Year · ID · Play link</div>
+    <h1>Every movie,<br><em>one API key.</em></h1>
+    <p class="lead">Search our movie database from your own website, Telegram bot or app. Each movie comes with its name, year and id, and you can play it right on your site.</p>
+    <div class="cta">
+      <a class="btn red" id="buyTop" href="#plans">Get an API key</a>
+      <a class="btn ghost" href="#player">Try the live player</a>
+    </div>
+  </header>
+
+  <section id="plans">
+    <h2>Pick your plan</h2>
+    <p class="sub">Pay once by UPI inside the Telegram bot. The key reaches you automatically, no waiting for approval.</p>
+    <div class="tickets" id="tickets"></div>
+    <p class="note">How to buy: open the bot → tap <b>Buy API Key</b> → choose a plan → scan the UPI QR → your key arrives in the chat.</p>
+  </section>
+
+  <section id="player">
+    <h2>Live player</h2>
+    <p class="sub">Paste your API key, search a movie, press play. This is exactly what you can build on your own site.</p>
+    <div class="panel">
+      <div class="row">
+        <input type="password" id="key" placeholder="Your API key  (SHIV…MOVIE)" autocomplete="off">
+        <button class="btn red sm" id="save">Use key</button>
+        <span class="chip" id="quota">not connected</span>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <input type="text" id="q" placeholder="Search a movie, e.g. pushpa" disabled>
+        <input type="text" id="year" placeholder="Year" style="max-width:110px;min-width:90px;flex:0" disabled>
+      </div>
+      <div id="msg"></div>
+      <div class="grid" id="grid"></div>
+      <div class="pager" id="pager" hidden>
+        <button class="btn ghost sm" id="prev">← Prev</button><span id="pinfo"></span><button class="btn ghost sm" id="next">Next →</button>
+      </div>
+      <p class="note">Your key is kept only in this browser (localStorage). MP4 plays best in browsers; for MKV/HEVC use “Open watch page” or VLC.</p>
+    </div>
+  </section>
+
+  <section id="docs">
+    <h2>API docs</h2>
+    <p class="sub">Base URL <span class="inl" id="base"></span> · every request needs your key in the <span class="inl">X-API-Key</span> header (or <span class="inl">Authorization: Bearer</span>).</p>
+
+    <div class="scroll"><table>
+      <tr><th>Endpoint</th><th>What it does</th></tr>
+      <tr><td><code>GET /me</code></td><td>Your plan, expiry and today’s usage.</td></tr>
+      <tr><td><code>GET /movies?q=&amp;year=&amp;quality=&amp;language=&amp;page=&amp;limit=</code></td><td>Search or list movies. Each item has <b>id, name, year</b>, quality, languages, size. <span class="inl">limit</span> max 50.</td></tr>
+      <tr><td><code>GET /movies/{id}</code></td><td>One movie with full details.</td></tr>
+      <tr><td><code>GET /stream/{id}</code></td><td>Returns <span class="inl">stream_url</span> (use in a &lt;video&gt; tag), <span class="inl">download_url</span> and <span class="inl">watch_url</span> (ready-made player page).</td></tr>
+      <tr><td><code>GET /plans</code></td><td>Plans and prices. No key needed.</td></tr>
+    </table></div>
+
+    <div class="two" style="margin-top:22px">
+      <div>
+        <div class="tabs" id="tabs"></div>
+        <pre id="code"></pre>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px">Example response</div>
+<pre>{
+  "success": true,
+  "page": 1, "limit": 20, "total": 1,
+  "total_pages": 1,
+  "results": [{
+    "id": "806106619b8ebc24",
+    "name": "Pushpa 2 The Rule",
+    "year": 2024,
+    "quality": "1080p",
+    "languages": ["Hindi"],
+    "size": 2254857830,
+    "size_text": "2.10 GB",
+    "type": "video"
+  }]
+}</pre>
+      </div>
+    </div>
+
+    <div class="scroll"><table>
+      <tr><th>Status</th><th>Meaning</th></tr>
+      <tr><td><code>401</code></td><td>Key missing or wrong.</td></tr>
+      <tr><td><code>403</code></td><td>Key expired or removed by the owner. Renew with <span class="inl">/buyapi</span> in the bot.</td></tr>
+      <tr><td><code>429</code></td><td>Daily limit reached. Resets at 00:00 UTC. Headers <span class="inl">X-RateLimit-Limit</span> / <span class="inl">X-RateLimit-Remaining</span> are sent on every call.</td></tr>
+      <tr><td><code>404 / 410</code></td><td>Movie not found or the file is gone.</td></tr>
+    </table></div>
+    <div class="warn"><b>Heads-up:</b> a key placed in public browser code can be copied by anyone. For a public website, call the API from your own server and send the result to the page. Use the key in the browser only for personal use.</div>
+  </section>
+
+  <footer>Keys are issued through the Telegram bot. Lost a key? Open <span class="inl">/myapi</span> in the bot to make a new one.</footer>
+</div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="stage">
+    <video id="video" controls playsinline preload="metadata"></video>
+    <div class="err" id="verr" hidden></div>
+    <div class="bar">
+      <span class="title" id="vtitle"></span>
+      <span class="row">
+        <a class="btn ghost sm" id="vwatch" target="_blank" rel="noopener">Open watch page</a>
+        <a class="btn ghost sm" id="vdl" target="_blank" rel="noopener">Download</a>
+        <button class="btn red sm" id="vclose">Close</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const ORIGIN = location.origin, API = ORIGIN + '/api/v1';
+let retried = false, KEY = localStorage.getItem('bb_key') || '', page = 1, pages = 1, timer = null, current = null;
+
+$('#base').textContent = API;
+
+/* ---------- plans ---------- */
+const FEATURES = ['Movie search with name, year &amp; id', 'Play / download links for every movie', 'Works on website, bot and app', 'Instant key after UPI payment'];
+async function loadPlans() {
+  let data;
+  try { data = await (await fetch(API + '/plans')).json(); } catch (e) { data = null; }
+  const plans = (data && data.plans) || [];
+  const buy = (data && data.buy_url) || '#';
+  $('#buyTop').href = buy; if (buy === '#') $('#buyTop').href = '#plans';
+  $('#tickets').innerHTML = plans.map((p, i) => `
+    <div class="ticket ${i === plans.length - 1 ? 'pop' : ''}">
+      <div class="tag">${p.months} months access</div>
+      <h3>${p.name}</h3>
+      <div class="price"><small>₹</small>${p.price}</div>
+      <div class="per">for ${p.months} months · ${p.days} days</div>
+      <ul><li><b>${p.daily_limit.toLocaleString()}</b> requests per day</li>${FEATURES.map(f => `<li>${f}</li>`).join('')}</ul>
+      <a class="btn" href="${buy}" target="_blank" rel="noopener">Buy on Telegram</a>
+    </div>`).join('') || '<p class="sub">Plans could not load. Open the bot and send /buyapi.</p>';
+}
+
+/* ---------- api helper ---------- */
+async function call(path, params = {}) {
+  const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== '' && v != null)).toString();
+  const r = await fetch(API + path + (qs ? '?' + qs : ''), { headers: { 'X-API-Key': KEY } });
+  const left = r.headers.get('X-RateLimit-Remaining'), lim = r.headers.get('X-RateLimit-Limit');
+  if (left !== null) { $('#quota').textContent = `${Number(left).toLocaleString()} / ${Number(lim).toLocaleString()} left today`; $('#quota').className = 'chip ok'; }
+  const j = await r.json().catch(() => ({ success: false, error: { message: 'Bad response from server' } }));
+  if (!j.success) { const e = j.error || {}; e.status = r.status; throw e; }
+  return j;
+}
+function say(text, bad) { const m = $('#msg'); m.textContent = text || ''; m.style.color = bad ? '#ff9d8a' : 'var(--mute)'; }
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- search ---------- */
+async function search() {
+  if (!KEY) return;
+  say('Searching…');
+  try {
+    const j = await call('/movies', { q: $('#q').value.trim(), year: $('#year').value.trim(), page, limit: 12 });
+    pages = j.total_pages || 1;
+    $('#grid').innerHTML = j.results.map(m => `
+      <div class="movie">
+        <h4>${esc(m.name)}</h4>
+        <div class="meta">${m.year ? `<span>${m.year}</span>` : ''}${m.quality ? `<span>${esc(m.quality)}</span>` : ''}<span>${esc(m.size_text)}</span>${(m.languages || []).map(l => `<span>${esc(l)}</span>`).join('')}</div>
+        <div class="id">id: ${esc(m.id)}</div>
+        <button class="btn red sm" data-id="${esc(m.id)}" data-name="${esc(m.name)}${m.year ? ' (' + m.year + ')' : ''}">▶ Play</button>
+      </div>`).join('');
+    say(j.total ? `${j.total.toLocaleString()} result${j.total === 1 ? '' : 's'}` : 'No movie found. Try another spelling.');
+    $('#pager').hidden = j.total <= 12; $('#pinfo').textContent = `Page ${page} of ${pages}`;
+    $('#prev').disabled = page <= 1; $('#next').disabled = page >= pages;
+  } catch (e) { say(e.message || 'Request failed', true); $('#quota').textContent = e.code || 'error'; $('#quota').className = 'chip bad'; }
+}
+$('#save').onclick = () => {
+  KEY = $('#key').value.trim() || KEY;
+  if (!KEY) return say('Paste your API key first.', true);
+  localStorage.setItem('bb_key', KEY);
+  $('#q').disabled = $('#year').disabled = false; page = 1; search();
+};
+['#q', '#year'].forEach(s => $(s).addEventListener('input', () => { clearTimeout(timer); page = 1; timer = setTimeout(search, 350); }));
+$('#prev').onclick = () => { page--; search(); };
+$('#next').onclick = () => { page++; search(); };
+$('#grid').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) play(b.dataset.id, b.dataset.name); });
+
+/* ---------- player ---------- */
+async function play(id, name, refresh) {
+  if (!refresh) retried = false;
+  current = { id, name };
+  $('#vtitle').textContent = name; $('#verr').hidden = true;
+  $('#modal').classList.add('open');
+  const v = $('#video'); v.removeAttribute('src'); v.load();
+  try {
+    const j = await call('/stream/' + encodeURIComponent(id), refresh ? { refresh: 1 } : {});
+    $('#vwatch').href = j.watch_url; $('#vdl').href = j.download_url;
+    v.src = j.stream_url; v.play().catch(() => {});
+  } catch (e) { showErr(e.message || 'Could not get the stream link.'); }
+}
+function showErr(t) { const x = $('#verr'); x.textContent = t; x.hidden = false; }
+$('#video').addEventListener('error', () => {
+  if (!retried && current) { retried = true; return play(current.id, current.name, true); }
+  showErr('This browser cannot play this file format (MKV/HEVC are common). Use “Open watch page”, Download, or VLC.');
+});
+function closeModal() { const v = $('#video'); v.pause(); v.removeAttribute('src'); v.load(); $('#modal').classList.remove('open'); }
+$('#vclose').onclick = closeModal;
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ---------- docs samples ---------- */
+const SAMPLES = {
+  cURL: `curl -H "X-API-Key: YOUR_KEY" \\
+  "${API}/movies?q=pushpa&year=2024"
+
+curl -H "X-API-Key: YOUR_KEY" \\
+  "${API}/stream/MOVIE_ID"`,
+  JavaScript: `const KEY = 'YOUR_KEY';
+const api = (p) => fetch('${API}' + p, { headers: { 'X-API-Key': KEY } }).then(r => r.json());
+
+const { results } = await api('/movies?q=pushpa');
+const movie = results[0];                 // { id, name, year, ... }
+const { stream_url } = await api('/stream/' + movie.id);
+document.querySelector('video').src = stream_url;   // play on your website`,
+  Python: `import requests
+
+H = {"X-API-Key": "YOUR_KEY"}
+r = requests.get("${API}/movies", params={"q": "pushpa"}, headers=H).json()
+movie = r["results"][0]
+print(movie["id"], movie["name"], movie["year"])
+
+s = requests.get(f"${API}/stream/{movie['id']}", headers=H).json()
+print(s["stream_url"])`,
+  'Telegram bot': `# inside any bot (python-telegram-bot / pyrogram ...)
+import aiohttp
+async def find(q):
+    async with aiohttp.ClientSession(headers={"X-API-Key": "YOUR_KEY"}) as s:
+        async with s.get("${API}/movies", params={"q": q, "limit": 5}) as r:
+            return (await r.json())["results"]`,
+};
+const tabs = $('#tabs');
+Object.keys(SAMPLES).forEach((k, i) => {
+  const b = document.createElement('button'); b.className = 'tab' + (i ? '' : ' on'); b.textContent = k;
+  b.onclick = () => { tabs.querySelectorAll('.tab').forEach(t => t.classList.remove('on')); b.classList.add('on'); $('#code').textContent = SAMPLES[k]; };
+  tabs.appendChild(b);
+});
+$('#code').textContent = SAMPLES.cURL;
+
+loadPlans();
+if (KEY) { $('#key').value = KEY; $('#save').click(); }
+</script>
+</body>
+</html>
